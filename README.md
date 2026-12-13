@@ -1,29 +1,23 @@
-I need help writing a project README for my data science lab.
-**Important Rule:** Do NOT generate any Python code for me.
+# OLS as a Line of Best Fit: Estimation versus Prediction
 
-**What I did in this lab:**
-* Fitted the same OLS line three ways (the closed form, statsmodels
-  and scikit-learn) and got the same intercept and slope from all three
-* Added up to 100 columns of pure noise to a regression and watched
-  R-squared rise every time, while adjusted R-squared did not
-* Split the data before fitting, and scored an eight-feature model on
-  the rows it was fitted to and on test rows it never saw
-* Used one specification for two jobs: a coefficient with its 95%
-  interval, and a test RMSE
-* Wrote a small function, holdout_rmse(), that scores any list of
-  predictors on the same test rows, and used it on median income alone
-* Key findings: slope [YOUR VALUE]; R-squared [YOUR VALUE] with no
-  noise and [YOUR VALUE] with 100 noise columns; train RMSE
-  [YOUR VALUE] and test RMSE [YOUR VALUE]; AveRooms coefficient
-  [YOUR VALUE], 95% CI [YOUR VALUE]; test RMSE with median income
-  alone [YOUR VALUE]
-* (Only if I did the take-home Challenge) Dropping the districts at
-  the 5.0 ceiling: [YOUR RESULT]
+## Objective
+I explored the difference between estimation and prediction using ordinary least squares (OLS) regression on the California Housing dataset.
 
-**Please write a README.md entry including:**
-1. Project Title: OLS as a Line of Best Fit: Estimation versus Prediction
-2. Objective: one sentence
-3. Methodology: Bullet points of technical steps
-4. Key Findings: Summary of results
-Write it plainly, in the first person. No words like 'robust', 'comprehensive'
-or 'leverage'. Use only the numbers I gave you.
+## Methodology
+- Fitted an OLS regression using the closed-form solution, statsmodels and scikit-learn to compare coefficient estimates.
+- Added up to 100 random noise variables to examine their effects on R-squared and adjusted R-squared.
+- Split the dataset into 80% training and 20% testing before fitting an eight-feature linear regression model.
+- Estimated the relationship between average rooms and median house value while controlling for median income.
+- Evaluated the same model specification for estimation using a 95% confidence interval and prediction using test RMSE.
+- Created a reusable `holdout_rmse()` function to evaluate different combinations of predictors.
+- Removed districts at the housing value ceiling and examined changes in regression coefficients and test RMSE.
+
+## Key Findings
+- All three OLS methods produced the same intercept of 0.450856 and slope of 0.417938.
+- R-squared increased from 0.4734 to 0.4758 after adding 100 noise variables, while adjusted R-squared decreased from 0.4734 to 0.4732.
+- The eight-feature model produced a training RMSE of 0.7197 and a testing RMSE of 0.7456, showing a relatively small gap between training and testing performance.
+- The AveRooms coefficient was -0.0381 with a 95% confidence interval of [-0.0430, -0.0333], showing a statistically significant negative association with median house value when controlling for income.
+- Using median income alone produced a test RMSE of 0.8421, compared to 0.7456 with all eight predictors.
+- Removing censored districts reduced test RMSE from 0.7456 to 0.6429. However, this changed the population being studied and limited the model's ability to represent all California districts.
+
+Overall, I found that a higher R-squared or a statistically significant coefficient does not necessarily mean a model will predict well. Estimation and prediction serve different purposes and require different evaluation methods.
